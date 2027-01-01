@@ -1,0 +1,94 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ x:Class="StillFrame.MainWindow" Title="StillFrame 1.2.0" Icon="/StillFrame.ico"
+ Width="956" Height="626" MinWidth="750" MinHeight="514" WindowStartupLocation="CenterScreen"
+ DragDrop.AllowDrop="True">
+ <Grid RowDefinitions="66,*,Auto">
+  <Border Background="#16191E" BorderBrush="#30343C" BorderThickness="0,0,0,1" Padding="24,0">
+   <Grid ColumnDefinitions="*,Auto">
+    <StackPanel Orientation="Horizontal" Spacing="11" VerticalAlignment="Center">
+     <Canvas Width="32" Height="32">
+      <Path Data="M3 12V5h8M21 5h8v7M29 20v7h-8M11 27H3v-7" Stroke="#8CF0C2" StrokeThickness="3"/>
+      <Path Data="M13 10l9 6-9 6z" Fill="#8CF0C2"/>
+     </Canvas>
+     <TextBlock Text="StillFrame" FontSize="22" FontWeight="Bold" VerticalAlignment="Center" LetterSpacing="-0.6"/>
+     <Border CornerRadius="5" BorderBrush="#414650" BorderThickness="1" Padding="7,3" VerticalAlignment="Center">
+      <TextBlock Text="1.2.0  TEST" FontSize="11" FontWeight="SemiBold" Foreground="#BDC4D0"/>
+     </Border>
+    </StackPanel>
+    <TextBlock Grid.Column="1" Classes="muted" Text="AnimalsOnceWeWere" VerticalAlignment="Center"/>
+   </Grid>
+  </Border>
+  <Grid Grid.Row="1" Margin="24,20" ColumnDefinitions="*,18,328">
+   <Border Name="DropZone" Background="#15191E" BorderBrush="#38424A" BorderThickness="1" CornerRadius="12" ClipToBounds="True">
+    <Grid>
+     <Grid Name="Empty" Margin="14">
+      <Rectangle Stroke="#44535A" StrokeThickness="1" StrokeDashArray="5,5" RadiusX="8" RadiusY="8" IsHitTestVisible="False"/>
+      <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+       <Canvas Width="86" Height="70" HorizontalAlignment="Center" Margin="0,0,0,17">
+        <Path Data="M9 53 L3 19 Q2 13 8 12 L61 3 Q67 2 68 8 L74 46 Z" Fill="#223D37" Stroke="#568979" StrokeThickness="1.6"/>
+        <Border Canvas.Left="13" Canvas.Top="16" Width="68" Height="49" CornerRadius="7" Background="#153229" BorderBrush="#8CF0C2" BorderThickness="2"/>
+        <Path Data="M21 56 L37 34 49 49 57 41 73 56 Z" Fill="#8CF0C2"/>
+        <Ellipse Width="9" Height="9" Canvas.Left="56" Canvas.Top="25" Fill="#8CF0C2"/>
+       </Canvas>
+       <TextBlock Name="DropTitle" Text="Drop a recording here" HorizontalAlignment="Center" FontSize="22" FontWeight="SemiBold"/>
+       <TextBlock Classes="muted" Text="MP4, MKV, MOV, WebM and more" HorizontalAlignment="Center" Margin="0,7,0,22"/>
+       <Button Name="Choose" Classes="primary" HorizontalAlignment="Center" Padding="21,11" Content="Choose video"/>
+      </StackPanel>
+     </Grid>
+     <Grid Name="VideoPanel" IsVisible="False" RowDefinitions="*,Auto">
+      <Grid Margin="1" Background="#0C0E12">
+       <TextBlock Name="Waiting" Classes="muted" Text="Your latest saved still will appear here." VerticalAlignment="Center" HorizontalAlignment="Center"/>
+       <Image Name="Preview" Stretch="Uniform" AutomationProperties.Name="Latest saved still"/>
+       <Border Name="PreviewTag" Background="#D6101216" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="12" CornerRadius="5" Padding="9,5" IsVisible="False">
+        <TextBlock Name="FrameLabel" FontSize="12" FontWeight="SemiBold"/>
+       </Border>
+      </Grid>
+      <Grid Grid.Row="1" ColumnDefinitions="*,Auto" Margin="16,14">
+       <StackPanel VerticalAlignment="Center" Margin="0,0,8,0" Spacing="5">
+        <TextBlock Name="FileTitle" Classes="label" TextTrimming="CharacterEllipsis"/>
+        <TextBlock Name="Metadata" Classes="muted" TextTrimming="CharacterEllipsis"/>
+       </StackPanel>
+       <Button Grid.Column="1" Name="Replace" Content="Choose video" VerticalAlignment="Center"/>
+      </Grid>
+     </Grid>
+    </Grid>
+   </Border>
+   <Border Grid.Column="2" CornerRadius="12" Background="#1A1D23" BorderBrush="#30343C" BorderThickness="1">
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+     <StackPanel Margin="20,19" Name="Settings">
+      <TextBlock Text="Export settings" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,20"/>
+      <TextBlock Text="Save one still every" Classes="label" Margin="0,0,0,8"/>
+      <Grid ColumnDefinitions="138,10,*">
+       <NumericUpDown AutomationProperties.Name="Interval" Name="Step" Minimum="1" Maximum="99999" Increment="1" FormatString="0" AllowSpin="True" ClipValueToMinMax="False"/>
+       <ComboBox AutomationProperties.Name="Interval unit" Grid.Column="2" Name="Unit"><ComboBoxItem Content="Seconds"/><ComboBoxItem Content="Frames"/></ComboBox>
+      </Grid>
+      <TextBlock Name="Estimate" Classes="muted" Margin="0,7,0,18" FontSize="12"/>
+      <TextBlock Text="Image format" Classes="label" Margin="0,0,0,8"/>
+      <ComboBox Name="Format" AutomationProperties.Name="Image format"><ComboBoxItem Content="JPG   ·   High quality"/><ComboBoxItem Content="PNG   ·   Lossless"/></ComboBox>
+      <Border Height="1" Background="#333841" Margin="0,20"/>
+      <TextBlock Text="Save a new folder in" Classes="label" Margin="0,0,0,9"/>
+      <StackPanel Orientation="Horizontal" Spacing="8">
+       <Path Stroke="#8CF0C2" StrokeThickness="1.5" Width="18" Height="16" Data="M1 3 Q1 1 3 1 H7 L9 4 H15 Q17 4 17 6 V13 Q17 15 15 15 H3 Q1 15 1 13 Z M1 6 H17"/>
+       <TextBlock Name="Location" Width="258" Classes="muted" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Text="Beside the original video"/>
+      </StackPanel>
+      <Button Name="Destination" Margin="0,13,0,0" Content="Change folder…" MinHeight="34" Padding="12,7" FontSize="13"/>
+     </StackPanel>
+    </ScrollViewer>
+   </Border>
+  </Grid>
+  <Border Grid.Row="2" Background="#16191E" Padding="24,16,24,20" BorderBrush="#30343C" BorderThickness="0,1,0,0">
+   <StackPanel>
+    <Grid ColumnDefinitions="*,Auto">
+     <TextBlock Name="Status" Text="Choose a video to get started." Classes="muted" TextTrimming="CharacterEllipsis"/>
+     <TextBlock Name="Percent" Grid.Column="1" Foreground="#8CF0C2" FontWeight="SemiBold" Margin="12,0,0,0"/>
+    </Grid>
+    <ProgressBar Name="Bar" AutomationProperties.Name="Export progress" Margin="0,10,0,16" Minimum="0" Maximum="100" Height="5" CornerRadius="3" Background="#323741" Foreground="#8CF0C2"/>
+    <Grid ColumnDefinitions="Auto,*,Auto,12,Auto">
+     <Button Name="Open" Content="Open folder" IsEnabled="False"/>
+     <Button Name="Stop" Grid.Column="2" Content="Stop" Width="84" IsEnabled="False"/>
+     <Button Name="Export" Grid.Column="4" Classes="primary" Content="Export stills" Width="150" IsEnabled="False"/>
+    </Grid>
+   </StackPanel>
+  </Border>
+ </Grid>
+</Window>

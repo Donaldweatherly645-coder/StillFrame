@@ -1,0 +1,53 @@
+<Application xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  x:Class="StillFrame.App" RequestedThemeVariant="Dark">
+  <Application.Resources>
+    <Color x:Key="SystemAccentColor">#8cf0c2</Color>
+    <SolidColorBrush x:Key="SystemControlHighlightAccentBrush" Color="#8cf0c2"/>
+  </Application.Resources>
+  <Application.Styles>
+    <FluentTheme/>
+    <Style Selector="Window">
+      <Setter Property="FontFamily" Value="fonts:Inter#Inter"/>
+      <Setter Property="Background" Value="#101216"/>
+      <Setter Property="Foreground" Value="#F4F6F9"/>
+      <Setter Property="FontSize" Value="14"/>
+    </Style>
+    <Style Selector="TextBlock.muted">
+      <Setter Property="Foreground" Value="#afb6c2"/>
+      <Setter Property="FontSize" Value="13"/>
+    </Style>
+    <Style Selector="TextBlock.label">
+      <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+    <Style Selector="Button">
+      <Setter Property="Padding" Value="15,10"/>
+      <Setter Property="MinHeight" Value="39"/>
+      <Setter Property="Background" Value="#262a32"/>
+      <Setter Property="BorderBrush" Value="#383d46"/>
+      <Setter Property="CornerRadius" Value="7"/>
+      <Setter Property="HorizontalContentAlignment" Value="Center"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+    <Style Selector="Button.primary">
+      <Setter Property="Foreground" Value="#0b291d"/>
+      <Setter Property="Background" Value="#8cf0c2"/>
+      <Setter Property="BorderThickness" Value="0"/>
+    </Style>
+    <Style Selector="Button.primary:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#ACF7D7"/>
+      <Setter Property="Foreground" Value="#0b291d"/>
+    </Style>
+    <Style Selector="Button.primary:pressed /template/ ContentPresenter">
+      <Setter Property="Background" Value="#64D4A3"/>
+      <Setter Property="Foreground" Value="#0b291d"/>
+    </Style>
+    <Style Selector="ComboBox, NumericUpDown">
+      <Setter Property="MinHeight" Value="40"/>
+      <Setter Property="CornerRadius" Value="6"/>
+      <Setter Property="Background" Value="#262a32"/>
+      <Setter Property="BorderBrush" Value="#414650"/>
+      <Setter Property="HorizontalAlignment" Value="Stretch"/>
+    </Style>
+  </Application.Styles>
+</Application>

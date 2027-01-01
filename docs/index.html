@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="StillFrame is a free, open-source desktop tool that saves full-resolution still images from your local video recordings.">
+  <meta name="theme-color" content="#14181c">
+  <title>StillFrame — Save the moment</title>
+  <style>
+    :root{color-scheme:dark;--bg:#14181c;--surface:#1a2025;--border:#303b42;--text:#f0f4f3;--muted:#b0bcbf;--mint:#8deac0}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:16px;line-height:1.65}
+    a{color:var(--mint);text-underline-offset:4px}
+    a:focus-visible{outline:3px solid var(--mint);outline-offset:5px;border-radius:4px}
+    .wrap{width:min(1120px,calc(100% - 48px));margin-inline:auto}
+    header{border-bottom:1px solid var(--border)}
+    nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:20px}
+    .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font-size:19px;font-weight:750}
+    .mark{width:23px;height:23px;display:grid;place-items:center;border:2px solid var(--mint);color:var(--mint);border-radius:5px;font-size:13px;font-weight:900;line-height:1}.mark::after{content:"";width:9px;height:11px;background:var(--mint);clip-path:polygon(0 0,100% 50%,0 100%)}
+    .navlink{color:var(--muted);font-size:14px;font-weight:600;text-decoration:none}
+    .navlink:hover{color:var(--mint)}
+    .hero{display:grid;grid-template-columns:minmax(0, .88fr) minmax(0, 1.12fr);gap:54px;align-items:center;padding-block:82px 64px}
+    .version{font-size:13px;letter-spacing:.07em;color:var(--mint);font-weight:700;margin:0 0 12px}
+    h1{font-size:clamp(2.65rem,5vw,4.25rem);line-height:1.05;letter-spacing:-.055em;margin:0 0 20px;font-weight:780}
+    .lead{color:var(--muted);font-size:1.1rem;max-width:38ch;margin:0 0 26px}
+    .actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+    .button{display:inline-flex;justify-content:center;align-items:center;min-height:48px;padding:10px 19px;border-radius:7px;font-size:15px;font-weight:750;text-decoration:none}
+    .primary{color:#10251c;background:var(--mint)}
+    .primary:hover{background:#b9f5d8}
+    .secondary{border:1px solid #55646b;color:var(--text)}
+    .secondary:hover{border-color:var(--mint);color:var(--mint)}
+    .note{margin:14px 0 0;color:var(--muted);font-size:13px}
+    figure{margin:0;min-width:0}
+    figure img{display:block;width:100%;height:auto;border:1px solid #38444b;border-radius:13px;box-shadow:0 20px 48px #0007}
+    figcaption{font-size:13px;color:var(--muted);margin-top:12px;text-align:center}
+    .features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;border-block:1px solid var(--border);padding-block:30px}
+    .features h2{font-size:16px;margin:0 0 5px;color:var(--text)}
+    .features p{margin:0;color:var(--muted);font-size:14px}
+    .setup{padding-block:54px 62px;display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:38px}
+    h2{font-size:26px;line-height:1.2;letter-spacing:-.025em;margin:0 0 12px}
+    .setup p{color:var(--muted);margin:0 0 13px}
+    .steps{margin:0;padding:0 0 0 22px}
+    .steps li{padding-left:5px;margin:0 0 11px}
+    .steps li::marker{color:var(--mint);font-weight:bold}
+    pre{background:#0e1215;border:1px solid var(--border);border-radius:8px;padding:15px 18px;overflow-x:auto;color:#d9f6e6;font-size:13px;line-height:1.7;margin:12px 0}
+    .status{border-left:3px solid var(--mint);padding-left:14px;font-size:14px;margin-top:22px!important}
+    footer{border-top:1px solid var(--border);padding-block:25px;font-size:13px;color:var(--muted)}
+    .foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .foot strong{color:var(--text)}
+    @media(max-width:820px){.hero{grid-template-columns:1fr;gap:32px;padding-block:48px 36px}.lead{max-width:54ch}.features{gap:20px}.setup{grid-template-columns:minmax(0,1fr);gap:20px;padding-block:38px}.wrap{width:calc(100% - 36px)}}
+    @media(max-width:520px){.features{grid-template-columns:1fr;gap:20px;padding-block:24px}nav{padding-block:14px}.hero{padding-top:36px}.navlink{font-size:13px}.button{padding-inline:14px}.foot{flex-direction:column}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+<header>
+  <nav class="wrap" aria-label="Main navigation">
+    <a class="brand" href="#top"><span class="mark" aria-hidden="true"></span>StillFrame</a>
+    <a class="navlink" href="https://github.com/Donaldweatherly645-coder/StillFrame">GitHub repository</a>
+  </nav>
+</header>
+<main id="top" class="wrap">
+  <section class="hero" aria-labelledby="hero-title">
+    <div>
+      <p class="version">FREE &amp; OPEN SOURCE · 1.2.0</p>
+      <h1 id="hero-title">Save the moment.</h1>
+      <p class="lead">Turn a local video recording into a folder of full-resolution images. Choose how often to capture a still, then let StillFrame do the work.</p>
+      <div class="actions">
+        <a class="button primary" href="https://github.com/Donaldweatherly645-coder/StillFrame">View source on GitHub</a>
+        <a class="button secondary" href="#setup">How to use</a>
+      </div>
+      <p class="note">Source code available. Requires .NET 10 and FFmpeg.</p>
+    </div>
+    <figure>
+      <img src="screenshots/startup.png" width="956" height="626" alt="StillFrame's dark desktop interface. A video drop area on the left and export settings on the right let you select the interval, image format, and destination folder.">
+      <figcaption>StillFrame 1.2.0 — application screenshot</figcaption>
+    </figure>
+  </section>
+  <section class="features" aria-label="StillFrame features">
+    <div><h2>Seconds or frames</h2><p>Capture every few seconds or at an exact frame interval.</p></div>
+    <div><h2>JPG or PNG</h2><p>Save high-quality JPEGs or lossless PNGs at the video's resolution.</p></div>
+    <div><h2>Local and offline</h2><p>No accounts or uploads. Your original recording stays untouched.</p></div>
+  </section>
+  <section class="setup" id="setup" aria-labelledby="setup-title">
+    <div>
+      <h2 id="setup-title">Get started</h2>
+      <p>The current version is shared as source code. There is no bundled, double-click download yet.</p>
+      <p class="status">Build and automated extraction tests passed on Linux. Native Windows and macOS testing remains pending.</p>
+    </div>
+    <div>
+      <ol class="steps">
+        <li>Install the <a href="https://dotnet.microsoft.com/download/dotnet/10.0">.NET 10 SDK</a>.</li>
+        <li>Obtain <a href="https://ffmpeg.org/download.html">FFmpeg and FFprobe</a> separately and put both on your system PATH.</li>
+        <li>Clone or download the <a href="https://github.com/Donaldweatherly645-coder/StillFrame">source repository</a>, open a terminal in the folder, and run:</li>
+      </ol>
+      <pre><code>dotnet restore src/StillFrame.csproj --locked-mode
+dotnet run --project src --no-restore</code></pre>
+      <p>Open a recording, select your interval and format, and click <strong>Export stills</strong>.</p>
+      <p><a href="https://github.com/Donaldweatherly645-coder/StillFrame/blob/main/docs/BUILD.md">Build instructions</a> · <a href="https://github.com/Donaldweatherly645-coder/StillFrame/blob/main/tests/TESTING.md">Testing and limitations</a></p>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap foot"><span>Brought to you by <strong>AnimalsOnceWeWere</strong></span><span>StillFrame · MIT licensed source</span></div></footer>
+</body>
+</html>
