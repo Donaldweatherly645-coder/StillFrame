@@ -10,7 +10,11 @@ foreach ($name in 'README.md','LICENSE','THIRD-PARTY-NOTICES.md','tests/TESTING.
 Copy-Item (Join-Path $root 'docs/WINDOWS.txt') (Join-Path $out 'START-HERE.txt')
 # Preserve redistribution notices from the actual runtime and native NuGet packages.
 $assets = Get-Content (Join-Path $root 'src/obj/project.assets.json') -Raw | ConvertFrom-Json
-$roots = $assets.packageFolders.PSObject.Properties.Name
+$roots = @($assets.packageFolders.PSObject.Properties.Name)
+# SDK-installed host packs may not be restored into the NuGet cache.
+$dotnetRoot = Split-Path -Parent (Get-Command dotnet -CommandType Application | Select-Object -First 1).Source
+$packRoots = @($dotnetRoot, $env:DOTNET_ROOT) | Where-Object { $_ } | Select-Object -Unique | ForEach-Object { Join-Path $_ 'packs' }
+$roots += @($packRoots)
 $dependencies = Get-Content (Join-Path $out 'StillFrame.deps.json') -Raw | ConvertFrom-Json
 $runtime = Get-Content (Join-Path $out 'StillFrame.runtimeconfig.json') -Raw | ConvertFrom-Json
 $version = ($runtime.runtimeOptions.includedFrameworks | Where-Object { $_.name -eq 'Microsoft.NETCore.App' }).version
@@ -20,7 +24,7 @@ foreach ($package in $packages) {
     $relative = $package.ToLowerInvariant()
     $packageDir = $roots | ForEach-Object { Join-Path $_ $relative } | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
     if (-not $packageDir) { throw "Missing restored package: $package" }
-    $notices = Get-ChildItem -LiteralPath $packageDir -File | Where-Object { $_.Name -match '^(LICENSE|THIRD.PARTY.NOTICES)(\.TXT)?$' }
+    $notices = Get-ChildItem -LiteralPath $packageDir -File | Where-Object { $_.Name -match '^(LICENSE|THIRD[-_. ]?PARTY[-_. ]?NOTICES)(\.(TXT|MD))?$' }
     if (-not $notices) { throw "Missing package notices: $package" }
     $noticeDir = Join-Path $out ('licenses/' + $relative.Replace('/', '-'))
     New-Item -ItemType Directory -Path $noticeDir -Force | Out-Null
