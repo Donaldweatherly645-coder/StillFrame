@@ -1,0 +1,68 @@
+name: Prepare Windows preview draft
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/windows-preview.yml']
+permissions:
+  contents: read
+concurrency:
+  group: stillframe-windows-preview
+  cancel-in-progress: false
+jobs:
+  draft-preview:
+    runs-on: windows-2025
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.405'
+      - name: Build self-contained application and copy notices
+        shell: pwsh
+        run: ./scripts/build-windows.ps1
+      - name: Check output and create archive
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $out = 'dist/win-x64'
+          foreach ($name in 'StillFrame.exe','coreclr.dll','hostfxr.dll','START-HERE.txt','LICENSE','TESTING.md','THIRD-PARTY-NOTICES.md') {
+            if (-not (Test-Path (Join-Path $out $name))) { throw "Missing $name" }
+          }
+          $bytes = [IO.File]::ReadAllBytes((Resolve-Path "$out/StillFrame.exe"))
+          $pe = [BitConverter]::ToInt32($bytes, 60)
+          if ([BitConverter]::ToUInt32($bytes, $pe) -ne 0x4550 -or [BitConverter]::ToUInt16($bytes, $pe+4) -ne 0x8664 -or [BitConverter]::ToUInt16($bytes, $pe+24+68) -ne 2) { throw 'Expected Windows x64 GUI executable' }
+          $bad = Get-ChildItem $out -File -Recurse | Where-Object { $_.Name -match '^(ffmpeg|ffprobe)\.(exe|dll)$|^(avcodec|avformat|avfilter|avutil|swscale|swresample).*\.dll$' }
+          if ($bad) { throw 'Unexpected multimedia binaries' }
+          Move-Item -LiteralPath $out -Destination 'dist/StillFrame'
+          $zip = 'dist/StillFrame-1.2.0-win-x64-preview.zip'
+          Compress-Archive -LiteralPath 'dist/StillFrame' -DestinationPath $zip -CompressionLevel Optimal
+          Expand-Archive -LiteralPath $zip -DestinationPath 'dist/check'
+          if ((Get-FileHash 'dist/check/StillFrame/StillFrame.exe').Hash -ne (Get-FileHash 'dist/StillFrame/StillFrame.exe').Hash) { throw 'Archive verification failed' }
+          $sha = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          Set-Content 'dist/SHA256SUMS.txt' "$sha  StillFrame-1.2.0-win-x64-preview.zip" -Encoding ascii
+      - name: Create draft only
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view v1.2.0-preview --repo $env:GITHUB_REPOSITORY *> $null
+          if ($LASTEXITCODE -eq 0) { throw 'Release already exists. Review it before replacing anything.' }
+          @'
+          First Windows x64 preview of StillFrame 1.2.0. Free and open source (MIT).
+
+          1. Extract the entire ZIP. Open the StillFrame folder and read START-HERE.txt.
+          2. Obtain matching Windows x64 FFmpeg and FFprobe separately via https://ffmpeg.org/download.html. Put both executable files in the tools folder, or use an existing matching pair on PATH.
+          3. Double-click StillFrame.exe. The .NET runtime is included; no SDK is needed.
+
+          Build and archive checks have passed. Linux headless regression checks passed (15 checks). Native Windows 11 desktop startup, drag-and-drop and extraction are still pending; this is an unsigned preview, not a verified stable release. macOS native testing is pending and no macOS package is included.
+
+          FFmpeg and FFprobe binaries are not included. License and third-party notices are in the ZIP. SHA-256 checksum is attached. See tests/TESTING.md and docs/WINDOWS.txt in the source repository.
+          '@ | Set-Content 'dist/release-notes.md' -Encoding utf8
+          gh release create v1.2.0-preview 'dist/StillFrame-1.2.0-win-x64-preview.zip' 'dist/SHA256SUMS.txt' --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA --draft --prerelease --title 'StillFrame 1.2.0 - Windows x64 preview' --notes-file 'dist/release-notes.md'
+          if ($LASTEXITCODE -ne 0) { throw 'Draft creation failed' }
+          gh release view v1.2.0-preview --repo $env:GITHUB_REPOSITORY --json isDraft,isPrerelease,url,assets

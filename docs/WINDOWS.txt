@@ -1,0 +1,30 @@
+StillFrame 1.2.0 - Windows x64 preview
+
+BEFORE YOU START
+A 64-bit Windows 11 PC is the intended test platform. Native Windows 11 desktop
+verification is still pending. The download is unsigned. No separate .NET SDK
+or runtime is needed for this package. FFmpeg and FFprobe are not included.
+
+SETUP
+1. Right-click the ZIP, choose Extract All, and open the extracted folder.
+   Keep all files together and open the StillFrame folder inside it.
+2. Visit https://ffmpeg.org/download.html and choose a Windows x64 build from
+   a provider linked there. Choose a matching standalone/static build that
+   includes both ffmpeg.exe and ffprobe.exe. Extract that download separately.
+3. Copy ffmpeg.exe and ffprobe.exe into the tools folder beside StillFrame.exe.
+   You do not need to change PATH. Alternatively use an existing matching
+   pair already on your system PATH.
+4. Double-click StillFrame.exe. The preview has not been code signed. If
+   Windows reports a security warning, review the publisher and source;
+   if it fails to open, report the message. Do not disable security software.
+5. Drop a local video into StillFrame, choose your interval (seconds or frames)
+   and image format (JPG or PNG), then click Export stills. Stop retains completed
+   images. Original recordings are read only; repeats create a new folder.
+
+If StillFrame cannot read a video, verify both FFmpeg executables are in the
+same tools folder (or a matching pair is on PATH). Codec availability depends
+on your FFmpeg build. Keep enough free space for exported images.
+
+Native test: open, import, export JPG and PNG, repeat, cancel a longer export,
+and check the output folder and original recording.
+Source, license and testing: https://github.com/Donaldweatherly645-coder/StillFrame

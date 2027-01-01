@@ -59,3 +59,22 @@ Temporary files are saved under the printed test directory. When finished
 reviewing results, remove that directory. Native smoke test: open the program,
 drop in a trusted local recording, export JPG and PNG, repeat an export and
 stop a longer one. Confirm original and existing exports remain intact.
+
+## Windows x64 preview packaging (2026-12-31)
+
+Fresh approved source was published on Linux with .NET SDK 10.0.405 and
+locked app dependencies. The older single-file command failed with NU1004
+because its analyzer added a dependency absent from the lock file. The revised
+self-contained folder publish succeeded with unchanged app source and lock
+files. The output had a Windows x64 PE GUI executable, bundled .NET 10.0.16,
+and no FFmpeg or FFprobe. The generated ZIP passed CRC and structure checks.
+The PowerShell wrapper was updated to use the successful publish mode and
+copy package notices. The temporary build was subsequently removed; the
+preview workflow repeats the build from the committed source.
+
+Fresh Linux headless checks: all 15 passed. 769 images decoded with consecutive
+names and expected 320x180 or 1280x720 dimensions. No native Windows 11 or macOS
+desktop launch was performed. Test the exact preview download on Windows 11:
+extract ZIP, add separately obtained tools, double-click, import a real clip,
+export JPG and PNG, repeat, cancel a longer run, open the output folder and
+confirm the source recording is unchanged. No macOS download is prepared.

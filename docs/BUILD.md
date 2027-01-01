@@ -18,7 +18,7 @@ when the test starts.
 
 ## Optional local app packaging
 
-The scripts produce self-contained .NET applications but deliberately do not
+The scripts produce self-contained .NET applications (keep the entire output folder) but deliberately do not
 fetch or include FFmpeg and FFprobe. Run with the appropriate SDK and OS:
 
 - Windows x64: `powershell -File scripts/build-windows.ps1`
@@ -34,7 +34,7 @@ find the separately installed tools. On Windows use `tools/ffmpeg.exe` and
 
 These are developer convenience scripts; platform-specific launch and packaging
 of this source preparation have not been tested natively. Windows/macOS
-builds are not signed or notarized. No public binary release is provided.
+builds are not signed or notarized. Check [Releases](https://github.com/Donaldweatherly645-coder/StillFrame/releases) for the Windows preview and [Windows setup instructions](WINDOWS.txt). The Windows x64 folder publish command has been verified on Linux. The GitHub Actions workflow prepares draft previews only.
 Only use trusted local recordings/tools.
 
 ## Redistribution

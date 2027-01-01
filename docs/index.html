@@ -17,6 +17,7 @@
     nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:20px}
     .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font-size:19px;font-weight:750}
     .mark{width:23px;height:23px;display:grid;place-items:center;border:2px solid var(--mint);color:var(--mint);border-radius:5px;font-size:13px;font-weight:900;line-height:1}.mark::after{content:"";width:9px;height:11px;background:var(--mint);clip-path:polygon(0 0,100% 50%,0 100%)}
+    .navlinks{display:flex;align-items:center;gap:22px}
     .navlink{color:var(--muted);font-size:14px;font-weight:600;text-decoration:none}
     .navlink:hover{color:var(--mint)}
     .hero{display:grid;grid-template-columns:minmax(0, .88fr) minmax(0, 1.12fr);gap:54px;align-items:center;padding-block:82px 64px}
@@ -44,11 +45,15 @@
     .steps li::marker{color:var(--mint);font-weight:bold}
     pre{background:#0e1215;border:1px solid var(--border);border-radius:8px;padding:15px 18px;overflow-x:auto;color:#d9f6e6;font-size:13px;line-height:1.7;margin:12px 0}
     .status{border-left:3px solid var(--mint);padding-left:14px;font-size:14px;margin-top:22px!important}
-    footer{border-top:1px solid var(--border);padding-block:25px;font-size:13px;color:var(--muted)}
-    .foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-    .foot strong{color:var(--text)}
+    .about{border-top:1px solid var(--border);padding-block:30px 40px}
+    .about p{max-width:74ch;color:var(--muted);margin:0 0 10px;font-size:14px}
+    .about .credit{font-size:13px;margin-top:16px}
+    .navlinks a{white-space:nowrap}
+    .setup h3{font-size:17px;margin:0 0 12px}
+    .setup h3:not(:first-child){margin-top:25px}
+    .steps{overflow-wrap:anywhere}
     @media(max-width:820px){.hero{grid-template-columns:1fr;gap:32px;padding-block:48px 36px}.lead{max-width:54ch}.features{gap:20px}.setup{grid-template-columns:minmax(0,1fr);gap:20px;padding-block:38px}.wrap{width:calc(100% - 36px)}}
-    @media(max-width:520px){.features{grid-template-columns:1fr;gap:20px;padding-block:24px}nav{padding-block:14px}.hero{padding-top:36px}.navlink{font-size:13px}.button{padding-inline:14px}.foot{flex-direction:column}}
+    @media(max-width:520px){.features{grid-template-columns:1fr;gap:20px;padding-block:24px}nav{padding-block:14px}.hero{padding-top:36px}.navlink{font-size:13px}.button{padding-inline:14px}.navlinks{gap:12px}}
     @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
   </style>
 </head>
@@ -56,7 +61,7 @@
 <header>
   <nav class="wrap" aria-label="Main navigation">
     <a class="brand" href="#top"><span class="mark" aria-hidden="true"></span>StillFrame</a>
-    <a class="navlink" href="https://github.com/Donaldweatherly645-coder/StillFrame">GitHub repository</a>
+    <div class="navlinks"><a class="navlink" href="#about">About</a><a class="navlink" href="https://github.com/Donaldweatherly645-coder/StillFrame">GitHub</a></div>
   </nav>
 </header>
 <main id="top" class="wrap">
@@ -66,10 +71,10 @@
       <h1 id="hero-title">Save the moment.</h1>
       <p class="lead">Turn a local video recording into a folder of full-resolution images. Choose how often to capture a still, then let StillFrame do the work.</p>
       <div class="actions">
-        <a class="button primary" href="https://github.com/Donaldweatherly645-coder/StillFrame">View source on GitHub</a>
-        <a class="button secondary" href="#setup">How to use</a>
+        <a class="button primary" href="#setup">Get StillFrame</a>
+        <a class="button secondary" href="https://github.com/Donaldweatherly645-coder/StillFrame">View source</a>
       </div>
-      <p class="note">Source code available. Requires .NET 10 and FFmpeg.</p>
+      <p class="note">Free for local use. FFmpeg and FFprobe are obtained separately.</p>
     </div>
     <figure>
       <img src="screenshots/startup.png" width="956" height="626" alt="StillFrame's dark desktop interface. A video drop area on the left and export settings on the right let you select the interval, image format, and destination folder.">
@@ -84,22 +89,29 @@
   <section class="setup" id="setup" aria-labelledby="setup-title">
     <div>
       <h2 id="setup-title">Get started</h2>
-      <p>The current version is shared as source code. There is no bundled, double-click download yet.</p>
-      <p class="status">Build and automated extraction tests passed on Linux. Native Windows and macOS testing remains pending.</p>
+      <p>Check GitHub Releases for the Windows x64 preview. If no downloadable package is listed, you can build from source instead.</p>
+      <p class="status">Windows x64 has been compiled but not tested on a native Windows 11 desktop. Read the release notes before using a preview.</p>
+      <a class="button secondary" href="https://github.com/Donaldweatherly645-coder/StillFrame/releases">View releases</a>
     </div>
     <div>
+      <h3>Using a Windows download</h3>
       <ol class="steps">
-        <li>Install the <a href="https://dotnet.microsoft.com/download/dotnet/10.0">.NET 10 SDK</a>.</li>
-        <li>Obtain <a href="https://ffmpeg.org/download.html">FFmpeg and FFprobe</a> separately and put both on your system PATH.</li>
-        <li>Clone or download the <a href="https://github.com/Donaldweatherly645-coder/StillFrame">source repository</a>, open a terminal in the folder, and run:</li>
+        <li>Extract the complete ZIP into a folder. The Windows preview includes the .NET runtime.</li>
+        <li>Obtain a matching Windows x64 build of <a href="https://ffmpeg.org/download.html">FFmpeg and FFprobe</a> separately. Place both executables in the <code>tools</code> folder beside StillFrame.exe.</li>
+        <li>Double-click <strong>StillFrame.exe</strong>, open a recording, choose your interval and format, then select <strong>Export stills</strong>.</li>
       </ol>
-      <pre><code>dotnet restore src/StillFrame.csproj --locked-mode
-dotnet run --project src --no-restore</code></pre>
-      <p>Open a recording, select your interval and format, and click <strong>Export stills</strong>.</p>
-      <p><a href="https://github.com/Donaldweatherly645-coder/StillFrame/blob/main/docs/BUILD.md">Build instructions</a> · <a href="https://github.com/Donaldweatherly645-coder/StillFrame/blob/main/tests/TESTING.md">Testing and limitations</a></p>
+      <p><a href="https://github.com/Donaldweatherly645-coder/StillFrame/blob/main/docs/WINDOWS.txt">Windows setup instructions</a></p>
+      <h3>Building from source</h3>
+      <p>Install the <a href="https://dotnet.microsoft.com/download/dotnet/10.0">.NET 10 SDK</a> and obtain FFmpeg and FFprobe separately. See the <a href="https://github.com/Donaldweatherly645-coder/StillFrame/blob/main/docs/BUILD.md">build instructions</a> for Windows, macOS and Linux.</p>
     </div>
   </section>
+  <section class="about" id="about" aria-labelledby="about-title">
+    <h2 id="about-title">About StillFrame</h2>
+    <p>StillFrame 1.2.0 extracts full-resolution JPG or PNG images from local videos. It runs offline and leaves original recordings unchanged.</p>
+    <p><strong>Platform status:</strong> Windows x64 compiled; native Windows 11 desktop testing pending. macOS builds are possible from source, but native macOS testing is pending. Linux build and automated desktop and extraction tests passed. See <a href="https://github.com/Donaldweatherly645-coder/StillFrame/blob/main/tests/TESTING.md">testing and limitations</a>.</p>
+    <p><strong>Requirements:</strong> FFmpeg and FFprobe are separate dependencies. The Windows preview includes .NET 10; building from source requires the SDK. <strong>License:</strong> <a href="https://github.com/Donaldweatherly645-coder/StillFrame/blob/main/LICENSE">MIT</a> for StillFrame's source; dependencies retain their own licenses.</p>
+    <p class="credit">Created by AnimalsOnceWeWere</p>
+  </section>
 </main>
-<footer><div class="wrap foot"><span>Brought to you by <strong>AnimalsOnceWeWere</strong></span><span>StillFrame · MIT licensed source</span></div></footer>
 </body>
 </html>
