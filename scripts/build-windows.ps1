@@ -23,12 +23,31 @@ $packages += @($dependencies.libraries.PSObject.Properties.Name | Where-Object {
 foreach ($package in $packages) {
     $relative = $package.ToLowerInvariant()
     $packageDir = $roots | ForEach-Object { Join-Path $_ $relative } | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
-    if (-not $packageDir) { throw "Missing restored package: $package" }
-    $notices = Get-ChildItem -LiteralPath $packageDir -File | Where-Object { $_.Name -match '^(LICENSE|THIRD[-_. ]?PARTY[-_. ]?NOTICES)(\.(TXT|MD))?$' }
-    if (-not $notices) { throw "Missing package notices: $package" }
-    $noticeDir = Join-Path $out ('licenses/' + $relative.Replace('/', '-'))
-    New-Item -ItemType Directory -Path $noticeDir -Force | Out-Null
-    $notices | Copy-Item -Destination $noticeDir
+    $pattern = '^(LICENSE|THIRD[-_. ]?PARTY[-_. ]?NOTICES)(\.(TXT|MD))?$'
+    $notices = @()
+    if ($packageDir) {
+        $notices = @(Get-ChildItem -LiteralPath $packageDir -File | Where-Object { $_.Name -match $pattern })
+    }
+    $temp = $null
+    try {
+        # The Windows SDK host pack can omit the original package's notice files.
+        # Recover them from the matching, official NuGet package, never a different version.
+        if (-not $notices) {
+            $id, $v = $relative.Split('/')
+            $temp = Join-Path ([IO.Path]::GetTempPath()) ('StillFrame-notices-' + [Guid]::NewGuid().ToString('N'))
+            New-Item -ItemType Directory -Path $temp | Out-Null
+            $archive = Join-Path $temp 'package.zip'
+            Invoke-WebRequest -Uri "https://api.nuget.org/v3-flatcontainer/$id/$v/$id.$v.nupkg" -OutFile $archive
+            Expand-Archive -LiteralPath $archive -DestinationPath (Join-Path $temp 'package')
+            $notices = @(Get-ChildItem -LiteralPath (Join-Path $temp 'package') -File | Where-Object { $_.Name -match $pattern })
+        }
+        if (-not $notices) { throw "Missing package notices: $package" }
+        $noticeDir = Join-Path $out ('licenses/' + $relative.Replace('/', '-'))
+        New-Item -ItemType Directory -Path $noticeDir -Force | Out-Null
+        $notices | Copy-Item -Destination $noticeDir
+    } finally {
+        if ($temp -and (Test-Path -LiteralPath $temp)) { Remove-Item -LiteralPath $temp -Recurse -Force }
+    }
 }
 New-Item -ItemType Directory -Path (Join-Path $out 'tools') -Force | Out-Null
 Set-Content (Join-Path $out 'tools/PUT-FFMPEG-AND-FFPROBE-HERE.txt') 'Obtain matching FFmpeg and FFprobe for Windows x64 from https://ffmpeg.org/download.html. Copy ffmpeg.exe and ffprobe.exe here. See START-HERE.txt.'
